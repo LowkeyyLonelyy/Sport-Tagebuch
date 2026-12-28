@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a78bca"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Training">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg">
+<title>Training Tracker</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div><div class="eyebrow">DEIN PERSÖNLICHES WORKOUT-JOURNAL</div><h1>training<span>.</span></h1></div><div class="brand-icon">✳</div></header>
+<main>
+<section class="date-card panel">
+ <button class="arrow" id="prevDay" aria-label="Vorheriger Tag">‹</button>
+ <div class="date-center"><div class="eyebrow">TRAININGSTAG</div><div id="dateTitle" class="date-title"></div><div id="dateSub" class="muted"></div></div>
+ <button class="arrow" id="nextDay" aria-label="Nächster Tag">›</button>
+ <button class="today-btn" id="todayBtn">Heute</button>
+</section>
+<section class="panel calendar-panel">
+ <div class="section-head"><h2>Kalender</h2><div class="month-nav"><button id="prevMonth">‹</button><strong id="monthTitle"></strong><button id="nextMonth">›</button></div></div>
+ <div class="weekdays"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+ <div id="calendar" class="calendar"></div>
+ <div class="legend"><i></i> Training gespeichert</div>
+</section>
+<section class="split-section">
+ <div class="section-head"><h2>Trainingssplit</h2><span class="muted">Wähle deinen Fokus</span></div>
+ <div class="split-tabs" id="splitTabs"></div>
+</section>
+<section class="panel workout-panel">
+ <div class="section-head"><div><div class="eyebrow">DEIN WORKOUT</div><h2 id="workoutTitle">Oberkörper</h2></div><button class="text-btn" id="editExercises">Übungen bearbeiten</button></div>
+ <div class="progress-row"><div class="progress-track"><div id="progressBar"></div></div><strong id="progressText">0 / 6</strong></div>
+ <div id="exerciseList"></div>
+ <button class="add-btn" id="addExercise">＋ Übung hinzufügen</button>
+ <label class="notes-label" for="notes">Trainingsnotizen</label><textarea id="notes" rows="3" placeholder="Wie lief dein Training? Wie hast du dich gefühlt?"></textarea>
+</section>
+<section class="panel stats-panel">
+ <div class="section-head"><h2>Deine Statistik</h2><span class="muted">Diese Woche</span></div>
+ <div class="stats-grid"><div class="stat"><strong id="weekCount">0</strong><span>Trainingstage</span></div><div class="stat"><strong id="exerciseCount">0</strong><span>Übungen erledigt</span></div><div class="stat"><strong id="setCount">0</strong><span>Sätze absolviert</span></div></div>
+ <div class="section-head chart-head"><h3>Trainingsverteilung</h3></div><div id="splitStats" class="split-stats"></div>
+</section>
+<section class="panel history-panel"><div class="section-head"><h2>Fortschritt</h2><span class="muted">Letzte Einträge</span></div><div id="history"></div></section>
+</main>
+<footer>TRAIN SMART · STAY CONSISTENT</footer>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-card"><div class="section-head"><h2 id="modalTitle">Übung bearbeiten</h2><button class="close-btn" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<script src="app.js"></script>
+</body></html>
